@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>BuildMasters | Construction & Repair Services - Welder, Mason, Carpenter, Painter & More</title>
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Poppins & Open Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fefefe;
+            color: #1e2a32;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* Color palette: construction orange & deep slate */
+        :root {
+            --primary: #e67e22;
+            --primary-dark: #b85e0a;
+            --secondary: #2c3e50;
+            --accent: #f39c12;
+            --light-bg: #f8f9fa;
+            --dark-text: #1f2d3d;
+            --gray-text: #5a6874;
+            --card-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        /* container */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* header / navbar */
+        header {
+            background-color: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(2px);
+            background: rgba(255, 255, 255, 0.98);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 1rem 0;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, var(--primary), #f39c12);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .logo span {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: var(--gray-text);
+            display: block;
+            letter-spacing: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: var(--secondary);
+            transition: var(--transition);
+        }
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* mobile menu */
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--secondary);
+        }
+
+        /* hero section */
+        .hero {
+            background: linear-gradient(120deg, #fdf8f0 0%, #fff5e6 100%);
+            padding: 4rem 0 4rem 0;
+            border-bottom: 1px solid rgba(230, 126, 34, 0.1);
+        }
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2rem;
+        }
+        .hero-content {
+            flex: 1;
+        }
+        .hero-badge {
+            background: var(--primary);
+            color: white;
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+        .hero-content p {
+            font-size: 1.1rem;
+            color: var(--gray-text);
+            margin-bottom: 2rem;
+            max-width: 90%;
+        }
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(230,126,34,0.3);
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 0.75rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        .hero-stats {
+            flex: 0.8;
+            background: white;
+            padding: 1.8rem;
+            border-radius: 28px;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+        }
+        .hero-stats h3 {
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .hero-stats ul {
+            list-style: none;
+            text-align: left;
+        }
+        .hero-stats li {
+            margin: 12px 0;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .hero-stats i {
+            color: var(--primary);
+            width: 24px;
+        }
+
+        /* services section */
+        .services {
+            padding: 5rem 0;
+            background: white;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+        .section-sub {
+            text-align: center;
+            color: var(--gray-text);
+            max-width: 700px;
+            margin: 0 auto 3rem auto;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .service-card {
+            background: var(--light-bg);
+            border-radius: 24px;
+            padding: 1.8rem;
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.03);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.02);
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--card-shadow);
+            border-color: rgba(230,126,34,0.2);
+        }
+        .service-icon {
+            font-size: 2.8rem;
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+        }
+        .service-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+        .service-card p {
+            color: var(--gray-text);
+            font-size: 0.95rem;
+        }
+
+        /* about section */
+        .about {
+            background: #fef7ef;
+            padding: 5rem 0;
+        }
+        .about-inner {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            align-items: center;
+        }
+        .about-text {
+            flex: 1.2;
+        }
+        .about-text h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+        .about-text p {
+            margin-bottom: 1rem;
+            color: #3a4a5a;
+        }
+        .about-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+        }
+        .about-list li {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .about-list i {
+            color: var(--primary);
+        }
+        .about-img {
+            flex: 0.8;
+            background: #fff0e0;
+            border-radius: 40px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+        }
+        .about-img i {
+            font-size: 7rem;
+            color: var(--primary);
+            opacity: 0.7;
+        }
+
+        /* contact */
+        .contact {
+            padding: 5rem 0;
+            background: white;
+        }
+        .contact-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            background: var(--light-bg);
+            border-radius: 32px;
+            padding: 2.5rem;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+        }
+        .contact-info {
+            flex: 1;
+        }
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        .contact-detail {
+            margin: 1.5rem 0;
+        }
+        .contact-detail p {
+            margin: 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .contact-form {
+            flex: 1.2;
+        }
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #ddd;
+            border-radius: 28px;
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(230,126,34,0.2);
+        }
+        .btn-submit {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-submit:hover {
+            background: var(--primary-dark);
+        }
+
+        /* footer */
+        footer {
+            background: var(--secondary);
+            color: #cddde9;
+            padding: 2.5rem 0;
+            text-align: center;
+        }
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        .footer-links a {
+            color: #cddde9;
+            text-decoration: none;
+        }
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        @media (max-width: 880px) {
+            .navbar {
+                flex-direction: row;
+            }
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                text-align: center;
+                padding: 1rem 0;
+                gap: 1rem;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .hero-content h1 {
+                font-size: 2.4rem;
+            }
+            .hero-stats {
+                margin-top: 1rem;
+            }
+            .services-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            .about-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 0 18px;
+            }
+            .btn-group {
+                flex-direction: column;
+                width: 100%;
+            }
+            .btn-primary, .btn-outline {
+                text-align: center;
+            }
+            .hero-content p {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <h1>BuildMasters</h1>
+                <span>Construction · Repair · Excellence</span>
+            </div>
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge"><i class="fas fa-hard-hat"></i> India's Trusted Partner</div>
+                    <h1>Precision Craftsmanship <br> For Every Build</h1>
+                    <p>From welding to full-scale construction, we deliver quality, safety, and innovation. Explore expert services: Welders, Masons, Carpenters, Painters, Fall Ceiling Designers & more.</p>
+                    <div class="btn-group">
+                        <a href="#services" class="btn-primary">Explore Services <i class="fas fa-arrow-right"></i></a>
+                        <a href="#contact" class="btn-outline">Get Free Estimate</a>
+                    </div>
+                </div>
+                <div class="hero-stats">
+                    <h3><i class="fas fa-tools"></i> All-in-one solutions</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> 500+ Projects Completed</li>
+                        <li><i class="fas fa-check-circle"></i> 24/7 Emergency Repair</li>
+                        <li><i class="fas fa-check-circle"></i> Licensed Professionals</li>
+                        <li><i class="fas fa-check-circle"></i> Affordable & Reliable</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION (CORE: 8 listed services) -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Our Specialized Services</h2>
+            <p class="section-sub">Complete construction ecosystem – from foundation to final finish, repairs to renovations.</p>
+            <div class="services-grid">
+                <!-- 1. Welder -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-fire"></i></div>
+                    <h3>Welder</h3>
+                    <p>Structural welding, metal fabrication, gates, railings, and heavy-duty joints. Precision & durability guaranteed.</p>
+                </div>
+                <!-- 2. Civil helper -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-helmet-safety"></i></div>
+                    <h3>Civil Helper</h3>
+                    <p>Skilled assistance for excavation, concrete mixing, site cleaning & material handling. Backbone of every project.</p>
+                </div>
+                <!-- 3. Carpenter -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-hammer"></i></div>
+                    <h3>Carpenter</h3>
+                    <p>Custom woodwork, framing, formwork, furniture, cabinets, and finishing. Master craftsmanship.</p>
+                </div>
+                <!-- 4. Mason -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-brick"></i></div>
+                    <h3>Mason</h3>
+                    <p>Brickwork, block masonry, stone cladding, plastering, and foundation expertise.</p>
+                </div>
+                <!-- 5. Painter -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-paint-roller"></i></div>
+                    <h3>Painter</h3>
+                    <p>Interior / exterior painting, texture finishes, waterproof coatings, and wall art.</p>
+                </div>
+                <!-- 6. Fall Ceiling Designer -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-border-all"></i></div>
+                    <h3>Fall Ceiling Designer</h3>
+                    <p>POP, gypsum, and modular false ceilings. Modern aesthetics with perfect lighting integration.</p>
+                </div>
+                <!-- 7. Construction Repairing -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-screwdriver-wrench"></i></div>
+                    <h3>Construction Repairing</h3>
+                    <p>Crack repairs, leakage fixes, structural rehabilitation, flooring restoration, and complete renovation.</p>
+                </div>
+                <!-- 8. Construction (General) -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-building"></i></div>
+                    <h3>Construction</h3>
+                    <p>End-to-end new builds: residential & commercial, from blueprint to handover. Quality materials, timely delivery.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION: reinforcing all skills -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-inner">
+                <div class="about-text">
+                    <h2>Experts in <span style="color: var(--primary);">8+ Core Trades</span></h2>
+                    <p>For over a decade, BuildMasters has been the go-to destination for construction, repair, and finishing services. Our team includes certified welders, civil helpers, carpenters, masons, painters, fall ceiling specialists, and repair engineers.</p>
+                    <p>We bring together every discipline under one roof — from initial groundworks to interior fit-outs, structural repairs, and modern ceiling designs. No project is too complex.</p>
+                    <ul class="about-list">
+                        <li><i class="fas fa-check"></i> 100% Satisfaction Guarantee</li>
+                        <li><i class="fas fa-check"></i> Free site inspection & estimate</li>
+                        <li><i class="fas fa-check"></i> Timely project completion</li>
+                        <li><i class="fas fa-check"></i> Skilled & insured workforce</li>
+                    </ul>
+                </div>
+                <div class="about-img">
+                    <i class="fas fa-hard-hat"></i>
+                    <i class="fas fa-drafting-compass" style="font-size: 4rem; margin-top: 10px;"></i>
+                    <p style="margin-top: 20px;"><strong>Quality assured since 2012</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>Let's Build Together</h3>
+                    <p>Need a welder, mason, painter, or full construction support? Reach out for a consultation.</p>
+                    <div class="contact-detail">
+                        <p><i class="fas fa-phone-alt" style="color: var(--primary);"></i> +91 98765 43210</p>
+                        <p><i class="fas fa-envelope" style="color: var(--primary);"></i> hello@buildmasters.com</p>
+                        <p><i class="fas fa-map-marker-alt" style="color: var(--primary);"></i> 42, Industrial Area, New Delhi - 110001</p>
+                    </div>
+                    <div style="margin-top: 1.5rem;">
+                        <i class="fab fa-whatsapp" style="font-size: 2rem; color:#25D366; margin-right: 12px;"></i>
+                        <i class="fab fa-instagram" style="font-size: 2rem; color:#bc2a8d;"></i>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Request a callback</h3>
+                    <form id="inquiryForm">
+                        <div class="form-group">
+                            <input type="text" id="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" placeholder="Email Address" required>
+                        </div>
+                        <div class="form-group">
+                            <select id="serviceInterest" style="width:100%; padding: 14px 18px; border-radius: 28px; border:1px solid #ddd; font-family: 'Poppins';">
+                                <option value="">I'm interested in...</option>
+                                <option>Welder</option>
+                                <option>Civil Helper</option>
+                                <option>Carpenter</option>
+                                <option>Mason</option>
+                                <option>Painter</option>
+                                <option>Fall Ceiling Designer</option>
+                                <option>Construction Repairing</option>
+                                <option>General Construction</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea rows="3" placeholder="Project details..." id="message"></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">Send Message <i class="fas fa-paper-plane"></i></button>
+                    </form>
+                    <p id="formFeedback" style="margin-top: 1rem; font-size:0.85rem;"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <p><strong>BuildMasters</strong> — Welder | Civil Helper | Carpenter | Mason | Painter | Fall Ceiling Designer | Construction Repairing | General Construction</p>
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#services">Services</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <p>© 2025 BuildMasters. All rights reserved. Quality construction & repair solutions.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('mobile-menu');
+    const navLinks = document.getElementById('nav-links');
+    menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+    });
+
+    // Close mobile menu after clicking a link
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+        });
+    });
+
+    // Contact form handler (show alert and reset)
+    const form = document.getElementById('inquiryForm');
+    const feedback = document.getElementById('formFeedback');
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const service = document.getElementById('serviceInterest').value;
+        const message = document.getElementById('message').value.trim();
+
+        if (!name || !email) {
+            feedback.innerHTML = '<span style="color: #e67e22;">Please fill name and email.</span>';
+            return;
+        }
+        if (!email.includes('@') || !email.includes('.')) {
+            feedback.innerHTML = '<span style="color: #e67e22;">Enter a valid email address.</span>';
+            return;
+        }
+
+        // Simulate success message
+        feedback.innerHTML = '<span style="color: #2ecc71;">✓ Thank you, ' + name + '! Our team will get back to you within 24 hours.</span>';
+        form.reset();
+        setTimeout(() => {
+            feedback.innerHTML = '';
+        }, 5000);
+    });
+
+    // Smooth scroll for anchor links (extra)
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if (targetId === "#" || targetId === "") return;
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                e.preventDefault();
+                targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
